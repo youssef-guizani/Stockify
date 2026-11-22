@@ -20,6 +20,9 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 
+// Importer les routes
+const authRoutes = require('./routes/authRoutes');
+
 // --- Étape 3 : Créer l'application Express ---
 // express() crée une instance de l'application
 // C'est l'objet central qui gère tout : routes, middlewares, etc.
@@ -36,10 +39,8 @@ app.use(cors());
 // envoyées par le frontend dans le body des requêtes POST/PUT
 app.use(express.json());
 
-// --- Étape 5 : Route de test ---
-// Cette route simple nous permet de vérifier que le serveur fonctionne.
-// Quand quelqu'un fait GET http://localhost:5000/api/test,
-// le serveur répond avec un objet JSON.
+// --- Étape 5 : Définir les Routes ---
+// Route de test (garde pour vérifier que le serveur tourne)
 app.get('/api/test', (req, res) => {
   res.json({
     success: true,
@@ -47,6 +48,11 @@ app.get('/api/test', (req, res) => {
     environment: process.env.NODE_ENV,
   });
 });
+
+// Routes d'authentification
+// Toutes les routes définies dans authRoutes seront préfixées par /api/auth
+// Exemple : router.post('/register') → POST /api/auth/register
+app.use('/api/auth', authRoutes);
 
 // --- Étape 6 : Démarrer le serveur ---
 // On récupère le port depuis .env, ou on utilise 5000 par défaut
