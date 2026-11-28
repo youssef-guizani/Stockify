@@ -25,6 +25,7 @@ const authRoutes = require('./routes/authRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const productRoutes = require('./routes/productRoutes');
 const inventoryRoutes = require('./routes/inventoryRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 // --- Étape 3 : Créer l'application Express ---
 // express() crée une instance de l'application
@@ -59,6 +60,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/inventory', inventoryRoutes);
+app.use('/api/orders', orderRoutes);
 
 // --- Étape 6 : Démarrer le serveur ---
 // On récupère le port depuis .env, ou on utilise 5000 par défaut

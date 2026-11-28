@@ -27,6 +27,7 @@ import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
 import Products from './pages/Products';
 import Inventory from './pages/Inventory';
+import Orders from './pages/Orders';
 
 function App() {
   return (
@@ -61,7 +62,7 @@ function App() {
               <Route path="products" element={<Products />} />
               <Route path="categories" element={<Categories />} />
               <Route path="inventory" element={<Inventory />} />
-              <Route path="orders" element={<Dashboard />} />
+              <Route path="orders" element={<Orders />} />
             </Route>
 
             {/* Route catch-all : toute URL inconnue redirige vers "/" */}
