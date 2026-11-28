@@ -22,6 +22,8 @@ const connectDB = require('./config/db');
 
 // Importer les routes
 const authRoutes = require('./routes/authRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
+const productRoutes = require('./routes/productRoutes');
 
 // --- Étape 3 : Créer l'application Express ---
 // express() crée une instance de l'application
@@ -53,6 +55,8 @@ app.get('/api/test', (req, res) => {
 // Toutes les routes définies dans authRoutes seront préfixées par /api/auth
 // Exemple : router.post('/register') → POST /api/auth/register
 app.use('/api/auth', authRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
 
 // --- Étape 6 : Démarrer le serveur ---
 // On récupère le port depuis .env, ou on utilise 5000 par défaut
