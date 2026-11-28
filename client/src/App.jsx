@@ -26,6 +26,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
 import Products from './pages/Products';
+import Inventory from './pages/Inventory';
 
 function App() {
   return (
@@ -59,7 +60,7 @@ function App() {
               {/* Placeholders pour les futures pages (Phase 4+) */}
               <Route path="products" element={<Products />} />
               <Route path="categories" element={<Categories />} />
-              <Route path="inventory" element={<Dashboard />} />
+              <Route path="inventory" element={<Inventory />} />
               <Route path="orders" element={<Dashboard />} />
             </Route>
 
